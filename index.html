@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💕</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      background: #ffe6f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    img {
+      width: 180px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff4d88;
+      color: white;
+      font-size: 18px;
+    }
+
+    .no {
+      background: #ddd;
+    }
+
+    .small-text {
+      font-size: 13px;
+      color: #888;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <img id="gif" src="bear.gif" alt="Cute gif">
+  <p id="text">Hey you… 💕<br>I have something important to ask…</p>
+
+  <div id="buttons">
+    <button class="yes" onclick="next()">Continue</button>
+  </div>
+</div>
+
+<script>
+  let noCount = 0;
+
+  const noTexts = [
+    "Are you sure?",
+    "Really?",
+    "Just think about it",
+    "If you say so, I will be very sad :(",
+    "I will be very sad :(",
+    "Very very very very sad :(",
+    "Fine, I'll stop asking",
+    "Just kidding, PLEASE SAY YES",
+    "Fine, I'll take Dino and Sour with me then"
+  ];
+
+  function next() {
+    document.getElementById("text").innerHTML = "Will you be my Valentine?";
+    document.getElementById("buttons").innerHTML = `
+      <button class="yes" onclick="yes()">Yes 💖</button>
+      <button class="no" onclick="no()">No 🙃</button>
+    `;
+  }
+
+  function no() {
+    const text = noTexts[Math.min(noCount, noTexts.length - 1)];
+    noCount++;
+
+    document.getElementById("buttons").innerHTML = `
+      <button class="yes" onclick="yes()">YES 💖</button>
+      <div class="small-text">${text}</div>
+    `;
+  }
+
+  function yes() {
+    document.getElementById("gif").src = "kiss-cat.gif";
+    document.getElementById("text").innerHTML =
+      "Yay!! 🥰<br>You just made me the happiest person 💕<br>I love you ❤️";
+    document.getElementById("buttons").innerHTML = "";
+  }
+</script>
+
+</body>
+</html>
